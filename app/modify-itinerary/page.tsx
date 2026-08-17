@@ -53,18 +53,28 @@ export default function ModifyItineraryPage() {
 
   const handleSubmit = async () => {
     try {
-      // Read from feedback.json for now
-      const response = await fetch('/api/feedback');
+      const response = await fetch('/api/travel', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          action: 'get_feedback',
+          itinerary,
+          feedback,
+        }),
+      });
+
       if (!response.ok) {
-        throw new Error('Failed to fetch feedback');
+        throw new Error('Failed to update itinerary');
       }
+
       const data = await response.json();
       setItinerary(data.itinerary);
-      
-      // Navigate back to itinerary page
+
       router.push('/itinerary');
     } catch (error) {
-      console.error('Error:', error);
+      console.error('Error updating itinerary:', error);
     }
   };
 
